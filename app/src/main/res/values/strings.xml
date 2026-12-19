@@ -1,71 +1,226 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Hush</string>
-    <string name="grant_role">Set as call screening app</string>
-    <string name="enable_blocking">Protection enabled</string>
+    <string name="brand_by">by TaNa Lab</string>
+    <string name="tagline">The people you know ring, strangers bounce.</string>
+    <string name="version_label">Version %1$s</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Shield</string>
+    <string name="nav_lists">Lists</string>
+    <string name="nav_log">Activity</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Status Hero -->
+    <string name="status_active_title">Protection Active</string>
+    <string name="status_paused_title">Protection Paused</string>
+    <string name="status_setup_title">Setup Required</string>
+    <string name="status_active">Blocking unwanted calls automatically · %1$s</string>
+    <string name="status_active_quiet">Quiet Hours active — only contacts &amp; whitelist ring</string>
+    <string name="status_paused">Call screening is currently paused</string>
+    <string name="status_no_role">Set Hush as your Call Screening app to start</string>
+    <string name="status_no_contacts">Grant Contacts access so known callers always ring</string>
+    <string name="grant_role">Set as Call Screening app</string>
+    <string name="grant_contacts">Grant Contacts permission</string>
+    <string name="enable_blocking">Shield On</string>
+    <string name="pause_blocking">Pause Shield</string>
+    <string name="resume_blocking">Resume Shield</string>
+
+    <!-- Stats -->
+    <string name="stat_today">Today</string>
+    <string name="stat_week">7 Days</string>
+    <string name="stat_total">Total</string>
+
+    <!-- Protection Modes -->
+    <string name="section_modes">Protection Mode</string>
+    <string name="mode_strict">Hush</string>
+    <string name="mode_smart">Smart</string>
+    <string name="mode_blacklist">Blacklist</string>
+    <string name="mode_custom">Custom</string>
+    <string name="mode_strict_desc">Contacts &amp; whitelist ring. Strangers, spam, hidden &amp; blacklisted calls are blocked.</string>
+    <string name="mode_smart_desc">Blocks spam, hidden &amp; blacklisted calls. Other unknown callers ring with caller info.</string>
+    <string name="mode_blacklist_desc">Only blocks numbers matching your personal blacklist.</string>
+    <string name="mode_custom_desc">Custom combination of protection rules below.</string>
     <string name="block_unknown">Block numbers not in contacts</string>
-    <string name="block_hidden">Block hidden numbers</string>
-    <string name="block_by_rating">Block numbers with negative rating</string>
-    <string name="blocked_log">Blocked calls</string>
+    <string name="block_hidden">Block hidden / private numbers</string>
+    <string name="block_by_rating">Block negative-rated spam numbers</string>
+
+    <!-- Quiet Hours Schedule -->
+    <string name="section_schedule">Quiet Hours (Auto Hush)</string>
+    <string name="schedule_enable">Enable Quiet Hours schedule</string>
+    <string name="schedule_desc">Automatically activates Hush Mode during these hours.</string>
+    <string name="schedule_from">From</string>
+    <string name="schedule_to">To</string>
+    <string name="schedule_active_badge">ACTIVE NOW</string>
+
+    <!-- Lists Page -->
+    <string name="tab_blacklist">Blacklist</string>
+    <string name="tab_whitelist">Whitelist</string>
+    <string name="tab_simulator">Test Call</string>
+    <string name="search_rules">Search numbers or labels…</string>
+    <string name="rules_count">%1$d rules</string>
+    <string name="blacklist_empty">Blacklist is empty.\nTap + to block numbers or wildcard patterns.</string>
+    <string name="whitelist_empty">Whitelist is empty.\nTap + to always allow important numbers.</string>
+    <string name="add_blacklist_title">Add to Blacklist</string>
+    <string name="edit_blacklist_title">Edit Blacklist Rule</string>
+    <string name="add_whitelist_title">Add to Whitelist</string>
+    <string name="edit_whitelist_title">Edit Whitelist Rule</string>
+    <string name="number_or_pattern">Number or pattern</string>
+    <string name="pattern_helper">* = any digits, # = one digit. Example: +9639*</string>
+    <string name="label_hint">Label (optional)</string>
+    <string name="add">Add</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="edit">Edit</string>
+    <string name="undo">Undo</string>
+    <string name="rule_deleted">Rule removed</string>
+    <string name="added_to_blacklist">Added to blacklist</string>
+    <string name="already_in_blacklist">Already in blacklist</string>
+    <string name="added_to_whitelist">Added to whitelist</string>
+    <string name="already_in_whitelist">Already in whitelist</string>
+    <string name="rule_updated">Rule updated</string>
+
+    <!-- Call Simulator -->
+    <string name="simulator_title">Call Screening Simulator</string>
+    <string name="simulator_desc">Enter any number (or leave empty for hidden) to see exactly how Hush handles it right now.</string>
+    <string name="simulator_hint">e.g. +963944123456 or 0944123456</string>
+    <string name="simulator_test_btn">Test Number</string>
+    <string name="sim_result_allow">Would RING (Allowed)</string>
+    <string name="sim_result_block">Would BLOCK</string>
+    <string name="sim_result_silence">Would SILENCE</string>
+    <string name="sim_reason_outgoing">Outgoing call</string>
+    <string name="sim_reason_disabled">Protection is paused</string>
+    <string name="sim_reason_sim_excluded">SIM protection excluded</string>
+    <string name="sim_reason_whitelist">Matched whitelist: %1$s</string>
+    <string name="sim_reason_contacts">Saved in your contacts</string>
+    <string name="sim_reason_blacklist">Matched blacklist: %1$s</string>
+    <string name="sim_reason_spam">Flagged in spam DB: %1$s</string>
+    <string name="sim_reason_hidden">Hidden / private number rule</string>
+    <string name="sim_reason_not_in_contacts">Not in contacts (Hush Mode)</string>
+    <string name="sim_reason_repeat">Repeat caller emergency bypass</string>
+    <string name="sim_reason_no_perm">Contacts permission missing (fail-open)</string>
+    <string name="sim_reason_allowed">No blocking rule matched</string>
+
+    <!-- Log Page -->
+    <string name="search_log">Search blocked calls…</string>
+    <string name="filter_all">All</string>
+    <string name="filter_spam">Spam</string>
+    <string name="filter_blacklist">Blacklist</string>
+    <string name="filter_contacts">Unknown</string>
+    <string name="filter_hidden">Hidden</string>
+    <string name="log_empty">No blocked calls yet.\nYou\'re enjoying peace and quiet.</string>
     <string name="clear_log">Clear log</string>
+    <string name="clear_log_confirm">Delete all entries from the activity log?</string>
+    <string name="entry_deleted">Entry deleted</string>
     <string name="hidden_number">Hidden number</string>
-    <string name="status_active">Protection active — unwanted calls are blocked</string>
-    <string name="status_paused">Protection paused</string>
-    <string name="status_no_role">Tap the button below to activate call screening</string>
-    <string name="status_no_contacts">Contacts permission required to work correctly</string>
-    <string name="sim_section">Per-SIM blocking</string>
-    <string name="sim_block_on">Block on %1$s</string>
-    <string name="sim_n">SIM %1$d</string>
+    <string name="reason_not_in_contacts">Not in contacts</string>
+    <string name="reason_blacklist">Blacklist</string>
+    <string name="reason_hidden">Hidden number</string>
+    <string name="reason_spam">Spam DB</string>
+    <string name="action_rejected">Rejected</string>
+    <string name="action_silenced">Silenced</string>
+    <string name="add_to_blacklist">Add to blacklist</string>
+    <string name="add_to_whitelist">Add to whitelist</string>
+    <string name="copy_number">Copy number</string>
+    <string name="copied">Copied</string>
+    <string name="truecaller_search">Search on Truecaller</string>
+    <string name="open_whatsapp">Open in WhatsApp</string>
+    <string name="call_back">Call back</string>
 
-    <string name="nav_home">Home</string>
-    <string name="nav_blacklist">Blacklist</string>
-    <string name="nav_log">Log</string>
+    <!-- Settings -->
+    <string name="section_behavior">Blocking Behavior</string>
+    <string name="block_action_label">When a call is blocked</string>
+    <string name="action_reject">Reject call</string>
+    <string name="action_silence">Silence only</string>
+    <string name="skip_call_log">Hide blocked calls from phone call log</string>
+    <string name="repeat_bypass">Allow repeat callers (2 calls in 3 min)</string>
+    <string name="repeat_bypass_desc">Lets urgent callers or couriers ring through on a second try.</string>
 
-    <string name="section_rules">Blocking rules</string>
     <string name="section_notifications">Notifications</string>
-    <string name="section_database">Spam number database</string>
-
     <string name="notify_caller_info">Show caller info while ringing</string>
     <string name="notify_blocked">Notify when a call is blocked</string>
     <string name="channel_caller_info">Caller info</string>
     <string name="channel_blocked">Blocked calls</string>
-    <string name="unknown_caller">Unknown caller</string>
-    <string name="known_number">Known number</string>
     <string name="suspected_spam">Suspected spam</string>
+    <string name="known_number">Known number</string>
+    <string name="unknown_caller">Unknown caller</string>
+    <string name="repeat_caller_allowed">Repeat caller allowed through</string>
     <string name="uncategorized">Uncategorized</string>
-    <string name="caller_info_summary">%1$s · %2$d negative · %3$d positive</string>
+    <string name="caller_info_summary">%1$s · −%2$d / +%3$d</string>
     <string name="blocked_call_title">Blocked: %1$s</string>
+    <string name="silenced_call_title">Silenced: %1$s</string>
 
-    <string name="auto_update_db">Auto-update database daily</string>
+    <string name="section_database">Spam Database</string>
+    <string name="auto_update_db">Auto-update daily in background</string>
     <string name="update_db_now">Update now</string>
-    <string name="db_status">%1$d numbers · version %2$s</string>
-    <string name="db_status_empty">Database not downloaded yet</string>
-    <string name="db_updating">Updating database…</string>
-    <string name="db_updated">Database updated: %1$d numbers (v%2$s)</string>
-    <string name="db_up_to_date">Database is up to date</string>
+    <string name="custom_db_url">Database URL</string>
+    <string name="custom_db_url_hint">https://…</string>
+    <string name="reset_default">Reset default</string>
+    <string name="db_url_saved">Database URL saved</string>
+    <string name="db_status">%1$d numbers · v%2$s</string>
+    <string name="db_status_empty">Not downloaded yet</string>
+    <string name="db_updating">Updating spam database…</string>
+    <string name="db_updated">Updated: %1$d numbers (v%2$s)</string>
+    <string name="db_up_to_date">Database is already up to date</string>
     <string name="db_update_failed">Update failed: %1$s</string>
 
-    <string name="add_blacklist_title">Add to blacklist</string>
-    <string name="pattern_hint">Number or pattern</string>
-    <string name="pattern_helper">* = any digits, # = one digit. Example: +9665*</string>
-    <string name="label_hint">Label (optional)</string>
-    <string name="blacklist_empty">Blacklist is empty.\nAdd numbers or patterns with the + button.</string>
-    <string name="log_empty">No blocked calls yet</string>
-    <string name="delete">Delete</string>
-    <string name="add">Add</string>
-    <string name="cancel">Cancel</string>
-    <string name="added_to_blacklist">Added to blacklist</string>
-    <string name="already_in_blacklist">Already in the blacklist</string>
-    <string name="copy_number">Copy number</string>
-    <string name="copied">Copied</string>
-    <string name="add_to_blacklist">Add to blacklist</string>
-
-    <string name="reason_not_in_contacts">Not in contacts</string>
-    <string name="reason_blacklist">Blacklist</string>
-    <string name="reason_hidden">Hidden</string>
-    <string name="reason_spam">Spam rating</string>
-
-    <string name="truecaller_search">Search on Truecaller</string>
-    <string name="sim_grant_permission">Grant phone permission to show SIM options</string>
+    <string name="sim_section">SIM Cards</string>
+    <string name="sim_n">SIM %1$d</string>
+    <string name="sim_block_on">Block on %1$s</string>
+    <string name="sim_grant_permission">Grant phone permission to see SIM options</string>
     <string name="sim_none_detected">No active SIM detected</string>
+
+    <string name="section_backup">Backup &amp; Restore</string>
+    <string name="export_backup">Export JSON</string>
+    <string name="import_backup">Import JSON</string>
+    <string name="backup_exported">Backup saved (%1$d black, %2$d white)</string>
+    <string name="backup_imported">Restored %1$d black &amp; %2$d white rules</string>
+    <string name="backup_failed">Backup failed: %1$s</string>
+
+    <string name="section_appearance">Appearance &amp; Language</string>
+    <string name="theme_label">Theme</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_system">System</string>
+    <string name="language_label">Language</string>
+    <string name="lang_system">System</string>
+    <string name="lang_ar">العربية</string>
+    <string name="lang_en">English</string>
+
+    <string name="section_about">About</string>
+    <string name="about_desc">Open-source Android call blocker using CallScreeningService. Zero root, zero ads, privacy-first.</string>
+    <string name="view_github">View on GitHub</string>
+
+    <!-- Language Picker -->
+    <string name="lang_picker_title">اختر لغتك · Choose Language</string>
+    <string name="lang_picker_subtitle">يمكنك تغييرها لاحقاً من الإعدادات · Change anytime in Settings</string>
+
+    <!-- App Updates (GitHub) -->
+    <string name="section_updates">App Updates</string>
+    <string name="update_idle">Check GitHub Releases directly for newer builds.</string>
+    <string name="check_updates">Check for updates</string>
+    <string name="update_checking">Checking GitHub Releases…</string>
+    <string name="update_up_to_date">You\'re on the latest version (v%1$s)</string>
+    <string name="update_available_title">Update Available: %1$s</string>
+    <string name="update_available_status">New build ready: %1$s (%2$s)</string>
+    <string name="update_download_now">Download &amp; Install</string>
+    <string name="update_downloading">Downloading update… %1$d%%</string>
+    <string name="update_installing">Opening installer…</string>
+    <string name="update_allow_install">Allow \"Install unknown apps\" for Hush, then tap Install again.</string>
+    <string name="update_install_ready">Install downloaded update</string>
+    <string name="update_failed">Update check failed: %1$s</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_title">Welcome to Hush</string>
+    <string name="onboarding_subtitle">Set up 3 quick permissions so strangers bounce while the people you know ring.</string>
+    <string name="onboard_step_role">Call Screening Role</string>
+    <string name="onboard_step_role_desc">Required to block or silence calls before ringing</string>
+    <string name="onboard_step_contacts">Contacts Access</string>
+    <string name="onboard_step_contacts_desc">Ensures friends &amp; family always ring through</string>
+    <string name="onboard_step_phone">Phone &amp; Notifications</string>
+    <string name="onboard_step_phone_desc">Enables dual-SIM controls and caller info alerts</string>
+    <string name="grant">Grant</string>
+    <string name="granted">Ready</string>
+    <string name="get_started">Get Started</string>
 </resources>

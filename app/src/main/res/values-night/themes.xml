@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Hush" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/accent_teal</item>
+        <item name="colorOnPrimary">@color/text_on_teal</item>
+        <item name="colorPrimaryContainer">@color/accent_teal_bg</item>
+        <item name="colorOnPrimaryContainer">@color/accent_teal</item>
+
+        <item name="colorSecondary">@color/accent_teal</item>
+        <item name="colorOnSecondary">@color/text_on_teal</item>
+        <item name="colorSecondaryContainer">@color/accent_teal_bg</item>
+        <item name="colorOnSecondaryContainer">@color/accent_teal</item>
+
+        <item name="colorTertiary">@color/accent_gold</item>
+        <item name="colorOnTertiary">@color/tana_navy</item>
+        <item name="colorTertiaryContainer">@color/accent_gold_bg</item>
+        <item name="colorOnTertiaryContainer">@color/accent_gold</item>
+
+        <item name="colorError">@color/accent_orange</item>
+        <item name="colorOnError">@color/text_on_accent</item>
+        <item name="colorErrorContainer">@color/accent_orange_bg</item>
+        <item name="colorOnErrorContainer">@color/accent_orange</item>
+
+        <item name="android:colorBackground">@color/bg_canvas</item>
+        <item name="colorSurface">@color/bg_card</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorSurfaceVariant">@color/bg_card_elevated</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorOutline">@color/stroke_card</item>
+        <item name="colorOutlineVariant">@color/divider_subtle</item>
+
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+
+        <item name="android:fontFamily">@font/cairo</item>
+        <item name="fontFamily">@font/cairo</item>
+        <item name="bottomSheetDialogTheme">@style/HushBottomSheetDialog</item>
+        <item name="materialAlertDialogTheme">@style/HushAlertDialog</item>
+        <item name="snackbarStyle">@style/HushSnackbar</item>
+    </style>
+</resources>

@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="20dp"
+    android:paddingTop="14dp"
+    android:paddingBottom="24dp">
+
+    <View
+        android:layout_width="40dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="14dp"
+        android:background="@color/stroke_card" />
+
+    <TextView
+        android:id="@+id/sheetNumber"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:textColor="@color/text_primary"
+        android:textDirection="ltr"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/sheetMeta"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:layout_marginBottom="14dp"
+        android:gravity="center"
+        android:textColor="@color/text_secondary"
+        android:textSize="12sp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/actionWhitelist"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:gravity="start|center_vertical"
+        android:text="@string/add_to_whitelist"
+        android:textColor="@color/accent_teal"
+        app:icon="@drawable/ic_whitelist"
+        app:iconPadding="14dp"
+        app:iconTint="@color/accent_teal" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/actionBlacklist"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:gravity="start|center_vertical"
+        android:text="@string/add_to_blacklist"
+        android:textColor="@color/accent_orange"
+        app:icon="@drawable/ic_block"
+        app:iconPadding="14dp"
+        app:iconTint="@color/accent_orange" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/actionCopy"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:gravity="start|center_vertical"
+        android:text="@string/copy_number"
+        android:textColor="@color/text_primary"
+        app:icon="@drawable/ic_copy"
+        app:iconPadding="14dp"
+        app:iconTint="@color/text_secondary" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/actionTruecaller"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:gravity="start|center_vertical"
+        android:text="@string/truecaller_search"
+        android:textColor="@color/text_primary"
+        app:icon="@drawable/ic_info"
+        app:iconPadding="14dp"
+        app:iconTint="@color/text_secondary" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/actionWhatsApp"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:gravity="start|center_vertical"
+        android:text="@string/open_whatsapp"
+        android:textColor="@color/text_primary"
+        app:icon="@drawable/ic_whatsapp"
+        app:iconPadding="14dp"
+        app:iconTint="@color/accent_teal" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/actionCall"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:gravity="start|center_vertical"
+        android:text="@string/call_back"
+        android:textColor="@color/text_primary"
+        app:icon="@drawable/ic_call"
+        app:iconPadding="14dp"
+        app:iconTint="@color/text_secondary" />
+
+    <View style="@style/CardDivider" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/actionDelete"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:gravity="start|center_vertical"
+        android:text="@string/delete"
+        android:textColor="@color/accent_orange"
+        app:icon="@drawable/ic_delete"
+        app:iconPadding="14dp"
+        app:iconTint="@color/accent_orange" />
+</LinearLayout>

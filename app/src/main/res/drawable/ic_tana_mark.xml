@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Converted directly from TaNa Lab Brand Kit/svg/mark_dark.svg -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="1024"
+    android:viewportHeight="1024">
+    <!-- Circuit lines -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M152.58,311.55 L273.12,311.55 L421.99,436.47"
+        android:strokeColor="#00B4D8"
+        android:strokeLineJoin="round"
+        android:strokeWidth="22" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M152.58,411.78 L263.94,411.78 L403.05,467.98"
+        android:strokeColor="#00B4D8"
+        android:strokeLineJoin="round"
+        android:strokeWidth="22" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M152.58,512 L394.5,512"
+        android:strokeColor="#00B4D8"
+        android:strokeLineJoin="round"
+        android:strokeWidth="22" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M152.58,612.22 L263.94,612.22 L403.05,556.02"
+        android:strokeColor="#00B4D8"
+        android:strokeLineJoin="round"
+        android:strokeWidth="22" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M152.58,712.45 L273.12,712.45 L421.99,587.53"
+        android:strokeColor="#00B4D8"
+        android:strokeLineJoin="round"
+        android:strokeWidth="22" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M619.14,512 L871.42,512"
+        android:strokeColor="#00B4D8"
+        android:strokeLineJoin="round"
+        android:strokeWidth="22" />
+    <!-- Central Teal ring -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M512,404.75 A107.25,107.25 0 1,1 511.99,404.75 Z"
+        android:strokeColor="#00B4D8"
+        android:strokeWidth="22" />
+    <!-- Central Orange focal dot -->
+    <path
+        android:fillColor="#F15A24"
+        android:pathData="M512,462.23 A49.77,49.77 0 1,1 511.99,462.23 Z" />
+    <!-- Terminal Teal nodes -->
+    <path android:fillColor="#00B4D8" android:pathData="M152.58,293.58 A17.97,17.97 0 1,1 152.57,293.58 Z" />
+    <path android:fillColor="#00B4D8" android:pathData="M152.58,393.81 A17.97,17.97 0 1,1 152.57,393.81 Z" />
+    <path android:fillColor="#00B4D8" android:pathData="M152.58,494.03 A17.97,17.97 0 1,1 152.57,494.03 Z" />
+    <path android:fillColor="#00B4D8" android:pathData="M152.58,594.25 A17.97,17.97 0 1,1 152.57,594.25 Z" />
+    <path android:fillColor="#00B4D8" android:pathData="M152.58,694.48 A17.97,17.97 0 1,1 152.57,694.48 Z" />
+</vector>

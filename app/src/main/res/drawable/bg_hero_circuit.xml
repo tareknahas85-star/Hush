@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="200dp"
+    android:viewportWidth="360"
+    android:viewportHeight="200">
+    <!-- Subtle TaNa Lab circuit trace pattern for hero card background -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M0,36 L54,36 L82,64 L112,64"
+        android:strokeColor="@color/circuit_line"
+        android:strokeWidth="1.8" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M0,158 L44,158 L72,130 L108,130"
+        android:strokeColor="@color/circuit_line"
+        android:strokeWidth="1.8" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M360,34 L306,34 L278,62 L248,62"
+        android:strokeColor="@color/circuit_line"
+        android:strokeWidth="1.8" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M360,154 L312,154 L284,126 L252,126"
+        android:strokeColor="@color/circuit_line"
+        android:strokeWidth="1.8" />
+    <path android:fillColor="@color/circuit_line" android:pathData="M112,60 A4,4 0 1,1 111.99,60 Z" />
+    <path android:fillColor="@color/circuit_line" android:pathData="M108,126 A4,4 0 1,1 107.99,126 Z" />
+    <path android:fillColor="@color/circuit_line" android:pathData="M248,58 A4,4 0 1,1 247.99,58 Z" />
+    <path android:fillColor="@color/circuit_line" android:pathData="M252,122 A4,4 0 1,1 251.99,122 Z" />
+</vector>

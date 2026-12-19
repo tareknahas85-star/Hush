@@ -1,22 +1,102 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.BlockNumber" parent="Theme.Material3.DayNight.NoActionBar" />
+    <style name="Theme.Hush" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/accent_teal</item>
+        <item name="colorOnPrimary">@color/text_on_teal</item>
+        <item name="colorPrimaryContainer">@color/accent_teal_bg</item>
+        <item name="colorOnPrimaryContainer">@color/accent_teal</item>
+
+        <item name="colorSecondary">@color/accent_teal</item>
+        <item name="colorOnSecondary">@color/text_on_teal</item>
+        <item name="colorSecondaryContainer">@color/accent_teal_bg</item>
+        <item name="colorOnSecondaryContainer">@color/accent_teal</item>
+
+        <item name="colorTertiary">@color/accent_gold</item>
+        <item name="colorOnTertiary">@color/tana_navy</item>
+        <item name="colorTertiaryContainer">@color/accent_gold_bg</item>
+        <item name="colorOnTertiaryContainer">@color/accent_gold</item>
+
+        <item name="colorError">@color/accent_orange</item>
+        <item name="colorOnError">@color/text_on_accent</item>
+        <item name="colorErrorContainer">@color/accent_orange_bg</item>
+        <item name="colorOnErrorContainer">@color/accent_orange</item>
+
+        <item name="android:colorBackground">@color/bg_canvas</item>
+        <item name="colorSurface">@color/bg_card</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorSurfaceVariant">@color/bg_card_elevated</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorOutline">@color/stroke_card</item>
+        <item name="colorOutlineVariant">@color/divider_subtle</item>
+
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+
+        <item name="android:fontFamily">@font/cairo</item>
+        <item name="fontFamily">@font/cairo</item>
+        <item name="bottomSheetDialogTheme">@style/HushBottomSheetDialog</item>
+        <item name="materialAlertDialogTheme">@style/HushAlertDialog</item>
+        <item name="snackbarStyle">@style/HushSnackbar</item>
+    </style>
+
+    <style name="Theme.Hush.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/tana_navy</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_hush_splash</item>
+        <item name="postSplashScreenTheme">@style/Theme.Hush</item>
+    </style>
+
+    <style name="HushBottomSheetDialog" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/HushBottomSheet</item>
+        <item name="android:fontFamily">@font/cairo</item>
+        <item name="fontFamily">@font/cairo</item>
+    </style>
+
+    <style name="HushBottomSheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="backgroundTint">@color/bg_card</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeTopRounded24</item>
+    </style>
+
+    <style name="ShapeTopRounded24">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">24dp</item>
+        <item name="cornerSizeTopRight">24dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+
+    <style name="HushAlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorSurface">@color/bg_card</item>
+        <item name="android:fontFamily">@font/cairo</item>
+        <item name="fontFamily">@font/cairo</item>
+    </style>
+
+    <style name="HushSnackbar" parent="Widget.Material3.Snackbar">
+        <item name="backgroundTint">@color/tana_navy_elevated</item>
+    </style>
 
     <style name="SectionHeader">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:paddingTop">20dp</item>
         <item name="android:paddingBottom">8dp</item>
-        <item name="android:paddingStart">8dp</item>
-        <item name="android:textAppearance">?attr/textAppearanceTitleSmall</item>
-        <item name="android:textColor">?attr/colorPrimary</item>
+        <item name="android:paddingStart">4dp</item>
+        <item name="android:paddingEnd">4dp</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/accent_teal</item>
+        <item name="android:letterSpacing">0.03</item>
     </style>
 
     <style name="SettingsCard">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="cardCornerRadius">16dp</item>
+        <item name="cardCornerRadius">20dp</item>
         <item name="cardElevation">0dp</item>
+        <item name="cardBackgroundColor">@color/bg_card</item>
+        <item name="strokeColor">@color/stroke_card</item>
+        <item name="strokeWidth">1dp</item>
     </style>
 
     <style name="SettingsCardInner">
@@ -30,6 +110,17 @@
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:paddingVertical">6dp</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">14sp</item>
+        <item name="thumbTint">@color/switch_thumb_selector</item>
+        <item name="trackTint">@color/switch_track_selector</item>
+    </style>
+
+    <style name="CardDivider">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1dp</item>
+        <item name="android:layout_marginVertical">6dp</item>
+        <item name="android:background">@color/divider_subtle</item>
     </style>
 
     <style name="EmptyState">
@@ -43,15 +134,21 @@
     <style name="EmptyStateIcon">
         <item name="android:layout_width">64dp</item>
         <item name="android:layout_height">64dp</item>
-        <item name="android:alpha">0.4</item>
+        <item name="android:alpha">0.55</item>
     </style>
 
     <style name="EmptyStateText">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginTop">16dp</item>
+        <item name="android:layout_marginTop">14dp</item>
         <item name="android:gravity">center</item>
-        <item name="android:textAppearance">?attr/textAppearanceBodyLarge</item>
-        <item name="android:textColor">?android:attr/textColorSecondary</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+
+    <style name="NavActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/nav_indicator</item>
+        <item name="android:width">56dp</item>
+        <item name="android:height">32dp</item>
     </style>
 </resources>

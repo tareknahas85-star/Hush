@@ -1,71 +1,226 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Hush</string>
-    <string name="grant_role">خليه تطبيق فحص المكالمات</string>
-    <string name="enable_blocking">الحماية شغّالة</string>
-    <string name="block_unknown">حظر الأرقام اللي مو بجهات الاتصال</string>
-    <string name="block_hidden">حظر الأرقام المخفية</string>
-    <string name="block_by_rating">حظر الأرقام اللي تقييمها سلبي</string>
-    <string name="blocked_log">المكالمات المحظورة</string>
-    <string name="clear_log">مسح السجل</string>
-    <string name="hidden_number">رقم مخفي</string>
-    <string name="status_active">الحماية شغّالة — المكالمات المزعجة بتنحظر لحالها</string>
-    <string name="status_paused">الحماية موقّفة مؤقتاً</string>
-    <string name="status_no_role">دوس الزر تحت لتشغّل فحص المكالمات</string>
-    <string name="status_no_contacts">لازم تعطي إذن جهات الاتصال منشان التطبيق يزبط</string>
-    <string name="sim_section">الحظر حسب الشريحة</string>
-    <string name="sim_block_on">الحظر على %1$s</string>
-    <string name="sim_n">الشريحة %1$d</string>
+    <string name="brand_by">من TaNa Lab</string>
+    <string name="tagline">اللي بتعرفو بيرن، والغريب بيرجع.</string>
+    <string name="version_label">الإصدار %1$s</string>
 
-    <string name="nav_home">الرئيسية</string>
-    <string name="nav_blacklist">القائمة السوداء</string>
+    <!-- Navigation -->
+    <string name="nav_home">الحماية</string>
+    <string name="nav_lists">القوائم</string>
     <string name="nav_log">السجل</string>
+    <string name="nav_settings">الإعدادات</string>
 
-    <string name="section_rules">قواعد الحظر</string>
-    <string name="section_notifications">الإشعارات</string>
-    <string name="section_database">قاعدة الأرقام المزعجة</string>
+    <!-- Status Hero -->
+    <string name="status_active_title">الحماية شغّالة</string>
+    <string name="status_paused_title">الحماية موقّفة</string>
+    <string name="status_setup_title">لازم إعداد سريع</string>
+    <string name="status_active">المكالمات المزعجة بتنحظر لحالها · %1$s</string>
+    <string name="status_active_quiet">وقت الهدوء شغّال — بس جهات الاتصال والقائمة البيضاء بيرنّوا</string>
+    <string name="status_paused">فحص المكالمات موقّف مؤقتاً</string>
+    <string name="status_no_role">عيّن Hush تطبيق فحص المكالمات لتبدأ الحماية</string>
+    <string name="status_no_contacts">اعطي إذن جهات الاتصال ليرنّوا اللي بتعرفهم دايماً</string>
+    <string name="grant_role">خليه تطبيق فحص المكالمات</string>
+    <string name="grant_contacts">إعطاء إذن جهات الاتصال</string>
+    <string name="enable_blocking">الحماية شغّالة</string>
+    <string name="pause_blocking">إيقاف مؤقت</string>
+    <string name="resume_blocking">تشغيل الحماية</string>
 
-    <string name="notify_caller_info">اعرض معلومات المتصل وقت الرنين</string>
-    <string name="notify_blocked">إشعار لما تنحظر مكالمة</string>
-    <string name="channel_caller_info">معلومات المتصل</string>
-    <string name="channel_blocked">المكالمات المحظورة</string>
-    <string name="unknown_caller">متصل غير معروف</string>
-    <string name="known_number">رقم معروف</string>
-    <string name="suspected_spam">مشكوك فيه إنو مزعج</string>
-    <string name="uncategorized">مو مصنّف</string>
-    <string name="caller_info_summary">%1$s · %2$d سلبي · %3$d إيجابي</string>
-    <string name="blocked_call_title">انحظر: %1$s</string>
+    <!-- Stats -->
+    <string name="stat_today">اليوم</string>
+    <string name="stat_week">7 أيام</string>
+    <string name="stat_total">الإجمالي</string>
 
-    <string name="auto_update_db">حدّث القاعدة لحالها كل يوم</string>
-    <string name="update_db_now">حدّث هلق</string>
-    <string name="db_status">%1$d رقم · إصدار %2$s</string>
-    <string name="db_status_empty">لسا ما نزّلت قاعدة البيانات</string>
-    <string name="db_updating">عم تتحدّث القاعدة…</string>
-    <string name="db_updated">تحدّثت: %1$d رقم (إصدار %2$s)</string>
-    <string name="db_up_to_date">القاعدة محدّثة أصلاً</string>
-    <string name="db_update_failed">ما زبط التحديث: %1$s</string>
+    <!-- Protection Modes -->
+    <string name="section_modes">وضع الحماية</string>
+    <string name="mode_strict">هدوء تام</string>
+    <string name="mode_smart">ذكي</string>
+    <string name="mode_blacklist">السوداء بس</string>
+    <string name="mode_custom">مخصّص</string>
+    <string name="mode_strict_desc">جهات الاتصال والقائمة البيضاء بيرنّوا، والباقي كلّو بينحظر.</string>
+    <string name="mode_smart_desc">بيحظر السبام والمخفي والسوداء، والغريب العادي بيرن مع معلومات المتصل.</string>
+    <string name="mode_blacklist_desc">بيحظر بس الأرقام المطابقة لقائمتك السوداء.</string>
+    <string name="mode_custom_desc">توليفة مخصّصة من قواعد الحماية تحت.</string>
+    <string name="block_unknown">حظر الأرقام اللي مو بجهات الاتصال</string>
+    <string name="block_hidden">حظر الأرقام المخفية / الخاصة</string>
+    <string name="block_by_rating">حظر الأرقام اللي تقييمها سلبي</string>
 
-    <string name="add_blacklist_title">ضيف للقائمة السوداء</string>
-    <string name="pattern_hint">رقم أو نمط</string>
-    <string name="pattern_helper">* = أي أرقام، # = خانة وحدة. مثال: +9665*</string>
-    <string name="label_hint">اسم (اختياري)</string>
+    <!-- Quiet Hours Schedule -->
+    <string name="section_schedule">ساعات الهدوء التلقائية</string>
+    <string name="schedule_enable">تفعيل جدولة ساعات الهدوء</string>
+    <string name="schedule_desc">بيشغّل وضع «هدوء تام» لحالو بهالوقت.</string>
+    <string name="schedule_from">من</string>
+    <string name="schedule_to">إلى</string>
+    <string name="schedule_active_badge">شغّال هلق</string>
+
+    <!-- Lists Page -->
+    <string name="tab_blacklist">السوداء</string>
+    <string name="tab_whitelist">البيضاء</string>
+    <string name="tab_simulator">جرّب رقم</string>
+    <string name="search_rules">ابحث برقم أو اسم…</string>
+    <string name="rules_count">%1$d قاعدة</string>
     <string name="blacklist_empty">القائمة السوداء فاضية.\nضيف أرقام أو أنماط بزر +.</string>
-    <string name="log_empty">ما في مكالمات محظورة لسا</string>
-    <string name="delete">حذف</string>
+    <string name="whitelist_empty">القائمة البيضاء فاضية.\nضيف أرقام مهمة لترنّ دايماً.</string>
+    <string name="add_blacklist_title">إضافة للقائمة السوداء</string>
+    <string name="edit_blacklist_title">تعديل قاعدة سوداء</string>
+    <string name="add_whitelist_title">إضافة للقائمة البيضاء</string>
+    <string name="edit_whitelist_title">تعديل قاعدة بيضاء</string>
+    <string name="number_or_pattern">الرقم أو النمط</string>
+    <string name="pattern_helper">* = أي أرقام، # = خانة وحدة. مثال: +9639*</string>
+    <string name="label_hint">اسم (اختياري)</string>
     <string name="add">ضيف</string>
+    <string name="save">حفظ</string>
     <string name="cancel">إلغاء</string>
-    <string name="added_to_blacklist">تمت الضيف للقائمة السوداء</string>
+    <string name="delete">حذف</string>
+    <string name="edit">تعديل</string>
+    <string name="undo">تراجع</string>
+    <string name="rule_deleted">انحذفت القاعدة</string>
+    <string name="added_to_blacklist">انضاف للقائمة السوداء</string>
     <string name="already_in_blacklist">موجود من قبل بالقائمة السوداء</string>
+    <string name="added_to_whitelist">انضاف للقائمة البيضاء</string>
+    <string name="already_in_whitelist">موجود من قبل بالقائمة البيضاء</string>
+    <string name="rule_updated">تعدّلت القاعدة</string>
+
+    <!-- Call Simulator -->
+    <string name="simulator_title">محاكي فحص المكالمات</string>
+    <string name="simulator_desc">اكتب أي رقم (أو اتركه فاضي لتجرّب رقم مخفي) وشوف فوراً كيف بيتصرف Hush معو.</string>
+    <string name="simulator_hint">مثال: +963944123456 أو 0944123456</string>
+    <string name="simulator_test_btn">اختبر الرقم</string>
+    <string name="sim_result_allow">رح يرنّ (مسموح)</string>
+    <string name="sim_result_block">رح ينحظر</string>
+    <string name="sim_result_silence">رح ينكتم بصمت</string>
+    <string name="sim_reason_outgoing">مكالمة صادرة</string>
+    <string name="sim_reason_disabled">الحماية موقّفة مؤقتاً</string>
+    <string name="sim_reason_sim_excluded">هالشريحة مستثناة من الحماية</string>
+    <string name="sim_reason_whitelist">مطابق للقائمة البيضاء: %1$s</string>
+    <string name="sim_reason_contacts">موجود بجهات الاتصال</string>
+    <string name="sim_reason_blacklist">مطابق للقائمة السوداء: %1$s</string>
+    <string name="sim_reason_spam">موجود بقاعدة السبام: %1$s</string>
+    <string name="sim_reason_hidden">قاعدة حظر الرقم المخفي</string>
+    <string name="sim_reason_not_in_contacts">مو بجهات الاتصال (وضع هدوء تام)</string>
+    <string name="sim_reason_repeat">استثناء المتصل الملحّ (طوارئ)</string>
+    <string name="sim_reason_no_perm">ناقص إذن جهات الاتصال (سماح آمن)</string>
+    <string name="sim_reason_allowed">ما في قاعدة بتحظرو</string>
+
+    <!-- Log Page -->
+    <string name="search_log">ابحث بالمكالمات المحظورة…</string>
+    <string name="filter_all">الكل</string>
+    <string name="filter_spam">سبام</string>
+    <string name="filter_blacklist">السوداء</string>
+    <string name="filter_contacts">غريب</string>
+    <string name="filter_hidden">مخفي</string>
+    <string name="log_empty">ما في مكالمات محظورة لسا.\nبالك مرتاح وهدوء تام.</string>
+    <string name="clear_log">مسح السجل</string>
+    <string name="clear_log_confirm">أكيد بدك تمسح كل المكالمات من السجل؟</string>
+    <string name="entry_deleted">انحذف من السجل</string>
+    <string name="hidden_number">رقم مخفي</string>
+    <string name="reason_not_in_contacts">مو بجهات الاتصال</string>
+    <string name="reason_blacklist">القائمة السوداء</string>
+    <string name="reason_hidden">رقم مخفي</string>
+    <string name="reason_spam">قاعدة السبام</string>
+    <string name="action_rejected">مرفوض</string>
+    <string name="action_silenced">مكتوم</string>
+    <string name="add_to_blacklist">ضيف للقائمة السوداء</string>
+    <string name="add_to_whitelist">ضيف للقائمة البيضاء</string>
     <string name="copy_number">نسخ الرقم</string>
     <string name="copied">اننسخ</string>
-    <string name="add_to_blacklist">ضيف للقائمة السوداء</string>
+    <string name="truecaller_search">ابحث عنه بـ Truecaller</string>
+    <string name="open_whatsapp">افتحو بواتساب</string>
+    <string name="call_back">اتصل فيه</string>
 
-    <string name="reason_not_in_contacts">مو بجهات الاتصال</string>
-    <string name="reason_blacklist">قائمة سوداء</string>
-    <string name="reason_hidden">مخفي</string>
-    <string name="reason_spam">تقييم سلبي</string>
+    <!-- Settings -->
+    <string name="section_behavior">طريقة الحجب والطوارئ</string>
+    <string name="block_action_label">شو يصير لما ينحظر رقم</string>
+    <string name="action_reject">رفض المكالمة</string>
+    <string name="action_silence">كتم الرنين بس</string>
+    <string name="skip_call_log">إخفاء المكالمة المحظورة من سجل الهاتف</string>
+    <string name="repeat_bypass">استثناء المتصل الملحّ (مرتين بـ 3 دقايق)</string>
+    <string name="repeat_bypass_desc">لو حدا غريب دقّلك مرة تانية فوراً (طوارئ أو توصيل) بتمرق المكالمة.</string>
 
-    <string name="truecaller_search">بحث في Truecaller</string>
+    <string name="section_notifications">الإشعارات</string>
+    <string name="notify_caller_info">عرض معلومات المتصل وقت الرنين</string>
+    <string name="notify_blocked">إشعار لما تنحظر مكالمة</string>
+    <string name="channel_caller_info">معلومات المتصل</string>
+    <string name="channel_blocked">مكالمات محظورة</string>
+    <string name="suspected_spam">مشتبه إنّو سبام</string>
+    <string name="known_number">رقم معروف</string>
+    <string name="unknown_caller">متصل غريب</string>
+    <string name="repeat_caller_allowed">متصل ملحّ مرّقناه</string>
+    <string name="uncategorized">مو مصنّف</string>
+    <string name="caller_info_summary">%1$s · −%2$d / +%3$d</string>
+    <string name="blocked_call_title">انحظر: %1$s</string>
+    <string name="silenced_call_title">انكتم: %1$s</string>
+
+    <string name="section_database">قاعدة أرقام السبام</string>
+    <string name="auto_update_db">تحديث تلقائي يومياً بالخلفية</string>
+    <string name="update_db_now">تحديث هلق</string>
+    <string name="custom_db_url">رابط قاعدة البيانات</string>
+    <string name="custom_db_url_hint">https://…</string>
+    <string name="reset_default">الرابط الأصلي</string>
+    <string name="db_url_saved">انحفظ رابط القاعدة</string>
+    <string name="db_status">%1$d رقم · إصدار \u2066%2$s\u2069</string>
+    <string name="db_status_empty">ما تنزّلت القاعدة لسا</string>
+    <string name="db_updating">جاري تحديث القاعدة…</string>
+    <string name="db_updated">تحدّثت: %1$d رقم (إصدار %2$s)</string>
+    <string name="db_up_to_date">القاعدة محدّثة أصلاً</string>
+    <string name="db_update_failed">فشل التحديث: %1$s</string>
+
+    <string name="sim_section">شرائح الاتصال (SIM)</string>
+    <string name="sim_n">شريحة %1$d</string>
+    <string name="sim_block_on">الحماية شغّالة على %1$s</string>
     <string name="sim_grant_permission">اعطي إذن الهاتف لتشوف خيارات الشرائح</string>
     <string name="sim_none_detected">ما انلقت شريحة شغّالة</string>
+
+    <string name="section_backup">النسخ الاحتياطي</string>
+    <string name="export_backup">تصدير JSON</string>
+    <string name="import_backup">استيراد JSON</string>
+    <string name="backup_exported">انحفظت النسخة (%1$d سوداء، %2$d بيضاء)</string>
+    <string name="backup_imported">رجعنا %1$d سوداء و %2$d بيضاء</string>
+    <string name="backup_failed">فشل النسخ: %1$s</string>
+
+    <string name="section_appearance">المظهر واللغة</string>
+    <string name="theme_label">المظهر</string>
+    <string name="theme_dark">داكن</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_system">النظام</string>
+    <string name="language_label">اللغة</string>
+    <string name="lang_system">النظام</string>
+    <string name="lang_ar">العربية</string>
+    <string name="lang_en">English</string>
+
+    <string name="section_about">عن التطبيق</string>
+    <string name="about_desc">حاجب مكالمات مفتوح المصدر بيشتغل بـ CallScreeningService. بلا روت، بلا إعلانات، وخصوصيتك أوّلاً.</string>
+    <string name="view_github">المشروع على GitHub</string>
+
+    <!-- Language Picker -->
+    <string name="lang_picker_title">اختر لغتك · Choose Language</string>
+    <string name="lang_picker_subtitle">بتقدر تغيّرها بأي وقت من الإعدادات · Change anytime in Settings</string>
+
+    <!-- App Updates (GitHub) -->
+    <string name="section_updates">تحديث التطبيق</string>
+    <string name="update_idle">افحص إصدارات GitHub مباشرةً لتنزيل آخر نسخة.</string>
+    <string name="check_updates">فحص التحديثات</string>
+    <string name="update_checking">عم نفحص إصدارات GitHub…</string>
+    <string name="update_up_to_date">عندك أحدث نسخة (v%1$s)</string>
+    <string name="update_available_title">في تحديث جديد: %1$s</string>
+    <string name="update_available_status">نسخة جديدة جاهزة: %1$s (%2$s)</string>
+    <string name="update_download_now">تنزيل وتثبيت</string>
+    <string name="update_downloading">جاري تنزيل التحديث… %1$d%%</string>
+    <string name="update_installing">عم نفتح المثبّت…</string>
+    <string name="update_allow_install">فعّل إذن «تثبيت التطبيقات غير المعروفة» لـ Hush وبعدها اضغط تثبيت.</string>
+    <string name="update_install_ready">تثبيت التحديث المنزّل</string>
+    <string name="update_failed">فشل فحص التحديث: %1$s</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_title">أهلاً فيك بـ Hush</string>
+    <string name="onboarding_subtitle">3 أذونات سريعة ليصير الغريب يرجع واللي بتعرفو بيرنّ عادي.</string>
+    <string name="onboard_step_role">دور فحص المكالمات</string>
+    <string name="onboard_step_role_desc">ضروري ليحجب أو يكتم المكالمة قبل ما ترنّ</string>
+    <string name="onboard_step_contacts">جهات الاتصال</string>
+    <string name="onboard_step_contacts_desc">لضمان إنّو أهلك ورفقاتك يرنّوا دايماً</string>
+    <string name="onboard_step_phone">الهاتف والإشعارات</string>
+    <string name="onboard_step_phone_desc">لخيارات الشرائح وتنبيهات معلومات المتصل</string>
+    <string name="grant">إعطاء</string>
+    <string name="granted">جاهز</string>
+    <string name="get_started">يلا نبدأ</string>
 </resources>

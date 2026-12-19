@@ -47,97 +47,107 @@ Hush keeps the same idea: your phone, your rules.
 
 ## In English
 
-An Android app that blocks calls you do not want. It uses the official Android way to check calls, so you do not need root, and you do not need to change your phone dialer. The app is in Arabic and English.
+An open-source Android call blocker using the official `CallScreeningService` API — no root, no dialer replacement, no ads, privacy-first. Redesigned in **v3.0** with the **TaNa Lab Brand Kit** (Dark & Light themes + bundled **Cairo** font) in English and Levantine Arabic (RTL).
 
-### What it does
+### What's new in v3.0
 
-- Blocks any call from a number you did not save in your contacts (you can turn this on or off)
-- Lets you make your own block list. You can block a whole group of numbers, for example every number that starts with `+9665`
-- Keeps a list of known spam numbers on the phone
-- Shows you who is calling while the phone rings, or tells you the number is unknown
-- Can send you a notification when a call is blocked
-- Keeps a list of blocked calls, and tells you why each call was blocked. Tap any line to block the number or copy it
-- Works with two SIM cards. You can turn it on for one SIM and off for the other
-- Blocks hidden and private numbers
+- **Protection Modes**: switch in one tap between **Hush** (contacts & whitelist only), **Smart** (blocks spam, hidden & blacklist; shows caller info for others), and **Blacklist Only**
+- **Whitelist ("Always Allow")**: keep important unsaved numbers or wildcard prefixes ringing through
+- **Repeat Caller Bypass**: if the same unknown caller rings twice within 3 minutes, the second call goes through
+- **Quiet Hours Schedule**: automatically enforce Hush Mode during chosen hours (supports midnight-crossing ranges like `23:00–07:00`)
+- **Reject or Silence**: reject blocked calls immediately or silently mute ringing, plus optional hide-from-call-log
+- **Call Simulator ("Test Call")**: test any number before it calls and see the exact decision & matched rule
+- **Smart Number Matching**: handles Arabic-Indic digits, invisible BiDi marks, `00` ↔ `+`, and indexed 9-digit suffix fallback so local (`09...`) matches international (`+9639...`)
+- **Background Sync (`WorkManager`)**: keeps the offline spam database updated daily automatically, with custom database URL support
+- **Activity Log & Quick Actions**: stats (Today / 7 Days / Total), search, reason filters, and action sheet (Whitelist, Blacklist, Copy, Truecaller, WhatsApp, Call Back, Delete)
+- **JSON Backup & Restore**: export and import your blacklist, whitelist, and settings
+- **Direct GitHub Updates**: check, download, and install newer APK releases directly from inside Settings
+- **First-Launch Language Picker**: choose Arabic (Levantine RTL) or English on first open, changeable anytime in Settings
+- **Dual-SIM Control & Onboarding**: per-SIM switches and a quick 3-step first-run setup checklist
 
 ### What you need
 
-- Android 10 or newer
-- The app asks for: your contacts, the phone state, notifications, and internet. You also give it the call screening role.
+- Android 10 (API 29) or newer
+- Permissions: Contacts, Phone state, Notifications (Android 13+), Internet + the **Call Screening role**
 
-### How to build it
+### How to build & test
 
-**With GitHub Actions (easier):** push your changes to the repo, and the app file is published on the [releases page](https://github.com/tareknahas85-star/Hush/releases/tag/latest).
+**With GitHub Actions (easier):** push your changes to `main` — CI runs unit tests and publishes the APK on the [releases page](https://github.com/tareknahas85-star/Hush/releases/tag/latest).
 
 **On your computer:**
 
 ```bash
-gradle assembleDebug
+gradle testDebugUnitTest assembleDebug
 ```
 
-The app file comes out at `app/build/outputs/apk/debug/app-debug.apk`. You need JDK 17 and the Android SDK.
+The APK is output at `app/build/outputs/apk/debug/app-debug.apk`. Requires JDK 17 and Android SDK (`compileSdk 35`).
 
 ### How it decides
 
-When a call comes in, before the phone rings, the app checks it step by step:
+When an incoming call arrives, `ScreeningEngine` checks it step by step before the phone rings:
 
-1. Is the app off, or is this SIM excluded? Let the call in.
-2. Is the number hidden? Block it, if you turned that on.
-3. Is the number in your contacts? Always let it in.
-4. Is the number in your block list? Block it.
-5. Is the number known as spam? Block it, if you turned that on.
-6. Is the number not in your contacts? Block it, if you turned that on.
-7. If none of these, let the call in.
-
-Every blocked call is saved with the reason. If the app cannot read your contacts, it lets calls in instead of blocking them.
+1. Outgoing call, blocking paused, or SIM excluded → **Allow**
+2. Quiet Hours active → enforces strict Hush Mode rules
+3. Hidden / private number → **Block** if enabled
+4. Matches **Whitelist** → **Allow** (always wins)
+5. Saved in **Contacts** (with permission) → **Allow**
+6. Matches **Blacklist** → **Block** (works even without contacts permission)
+7. Negative rating in **Offline Spam DB** → **Block** if enabled
+8. Not in contacts (if enabled) → **Allow** on repeat caller or missing contacts permission; otherwise **Block**
+9. Otherwise → **Allow** + optional caller-info notification
 
 ---
 
 ## بالعربي
 
-تطبيق أندرويد بيحظرلك المكالمات اللي ما بدك ياها. بيستخدم الطريقة الرسمية بأندرويد لفحص المكالمات، فما بتحتاج روت، وما بتحتاج تغيّر تطبيق الاتصال بتلفونك. التطبيق بالعربي والإنكليزي.
+تطبيق أندرويد مفتوح المصدر لحجب المكالمات باستخدام الواجهة الرسمية `CallScreeningService` — بلا روت، بلا تغيير تطبيق الاتصال، بلا إعلانات، وخصوصيتك أوّلاً. معاد تصميمه بالكامل بالإصدار **v3.0** بهوية **TaNa Lab Brand Kit** (وضع داكن وفاتح + خط **Cairo** مدمج) بالعربي (اللهجة الشامية RTL) والإنكليزي.
 
-### شو بيعمل
+### شو الجديد بالإصدار v3.0
 
-- بيحظر أي مكالمة من رقم ما حفظتو بجهات الاتصال (بتقدر تشغّل هالشي أو توقفو)
-- بيخليك تعمل قايمة حظر خاصة فيك. بتقدر تحظر مجموعة أرقام كاملة، مثلًا كل رقم بيبلش بـ `+9665`
-- بيحتفظ بقايمة أرقام مزعجة معروفة جوا التلفون
-- بيعرضلك مين عم يتصل وقت ما التلفون يرن، أو بيقلك إنو الرقم مجهول
-- بيقدر يبعتلك إشعار لما يحظر مكالمة
-- بيحتفظ بسجل المكالمات المحظورة، وبيقلك ليش انحظرت كل مكالمة. دوس على أي سطر لتحظر الرقم أو تنسخو
-- بيشتغل مع شريحتين. بتقدر تشغّلو عشريحة وتوقفو عالتانية
-- بيحظر الأرقام المخفية والخاصة
+- **أوضاع حماية بضغطة وحدة**: **هدوء تام** (بس جهات الاتصال والقائمة البيضاء)، **ذكي** (بيحظر السبام والمخفي والسوداء وبيعرض معلومات الغريب)، و**السوداء بس**
+- **القائمة البيضاء (السماح دائماً)**: لأرقام مهمة ما بدك تحفظها بجهات اتصالك (مندوب، بنك، طبيب…)
+- **استثناء المتصل الملحّ (طوارئ)**: لو نفس الرقم الغريب دقّلك مرتين خلال 3 دقايق، المكالمة التانية بتمرق
+- **ساعات الهدوء التلقائية**: جدولة زمنية بتشغّل وضع «هدوء تام» لحالها (بتشتغل حتى لو عبرت نص الليل متل `23:00–07:00`)
+- **رفض أو كتم**: اختار رفض فوري للمكالمة أو كتم الرنين بصمت + خيار إخفائها من سجل الهاتف
+- **محاكي فحص المكالمات (جرّب رقم)**: اكتب أي رقم وشوف فوراً شو رح يصير معو وليش
+- **مطابقة أرقام ذكية**: بتدعم الأرقام العربية، ورموز الاتجاه الخفية، وتحويل `00` ↔ `+`، ومطابقة المحلي (`09...`) مع الدولي (`+9639...`)
+- **تحديث تلقائي بالخلفية (`WorkManager`)**: قاعدة السبام بتتحدّث لحالها كل يوم + إمكانية تعديل رابط القاعدة
+- **سجل محسّن وإجراءات سريعة**: إحصائيات (اليوم / 7 أيام / الإجمالي)، بحث، فلاتر، وقائمة إجراءات (القائمة البيضاء، السوداء، نسخ، Truecaller، واتساب، اتصال، حذف)
+- **نسخ احتياطي واستعادة (JSON)**: صدّر واستورد القوائم والإعدادات بسهولة
+- **تحديث مباشر من GitHub**: افحص ونزّل وثبّت آخر إصدار APK مباشرةً من داخل الإعدادات
+- **اختيار اللغة أول فتح**: اختار العربية (اللهجة الشامية RTL) أو الإنكليزية أول ما تفتح التطبيق
+- **دعم شريحتين (SIM) وإعداد أوّلي**: تحكم لكل شريحة وقائمة إعداد سريعة من 3 خطوات أول ما يفتح التطبيق
 
 ### شو بتحتاج
 
-- أندرويد 10 أو أحدث
-- التطبيق بيطلب: جهات الاتصال، وحالة التلفون، والإشعارات، والإنترنت. وكمان بتعطيه صلاحية فحص المكالمات.
+- أندرويد 10 (API 29) أو أحدث
+- الأذونات: جهات الاتصال، حالة الهاتف، الإشعارات (أندرويد 13+)، الإنترنت، وصلاحية **فحص المكالمات**
 
-### كيف بتبنيه
+### كيف بتبنيه وبتختبرو
 
-**عبر GitHub Actions (الأسهل):** ارفع تعديلاتك عالريبو، وملف التطبيق بيننشر بـ[صفحة الإصدارات](https://github.com/tareknahas85-star/Hush/releases/tag/latest).
+**عبر GitHub Actions (الأسهل):** ارفع تعديلاتك على `main` — الاختبارات والبناء بيشتغلوا لحالهم والملف بيننشر بـ[صفحة الإصدارات](https://github.com/tareknahas85-star/Hush/releases/tag/latest).
 
 **عجهازك:**
 
 ```bash
-gradle assembleDebug
+gradle testDebugUnitTest assembleDebug
 ```
 
-ملف التطبيق بيطلع بـ `app/build/outputs/apk/debug/app-debug.apk`. بتحتاج JDK 17 و Android SDK.
+ملف التطبيق بيطلع بـ `app/build/outputs/apk/debug/app-debug.apk`. بتحتاج JDK 17 و Android SDK (`compileSdk 35`).
 
 ### كيف بيقرّر
 
-لما تجي مكالمة، وقبل ما التلفون يرن، التطبيق بيفحصها خطوة خطوة:
+لما تجي مكالمة، وقبل ما التلفون يرن، `ScreeningEngine` بيفحصها خطوة خطوة:
 
-1. التطبيق موقّف، أو هالشريحة مستثناة؟ بيسمح بالمكالمة.
-2. الرقم مخفي؟ بيحظرو، إذا كنت مفعّل هالشي.
-3. الرقم بجهات اتصالك؟ بيسمح فيو دايمًا.
-4. الرقم بقايمة الحظر عندك؟ بيحظرو.
-5. الرقم معروف إنو مزعج؟ بيحظرو، إذا كنت مفعّل هالشي.
-6. الرقم مو موجود بجهات اتصالك؟ بيحظرو، إذا كنت مفعّل هالشي.
-7. إذا ولا شي من اللي فوق انطبق، بيسمح بالمكالمة.
-
-كل مكالمة محظورة بتنسجّل مع سببها. وإذا التطبيق ما قدر يقرا جهات اتصالك، بيسمح بالمكالمات بدل ما يحظرها.
+1. مكالمة صادرة، الحماية موقّفة، أو الشريحة مستثناة ← **سماح**
+2. ساعات الهدوء شغّالة ← بيفعّل وضع هدوء تام تلقائياً
+3. رقم مخفي / خاص ← **حظر** إذا مفعّل
+4. مطابق **للقائمة البيضاء** ← **سماح** دايماً
+5. موجود **بجهات الاتصال** (مع الإذن) ← **سماح**
+6. مطابق **للقائمة السوداء** ← **حظر** (حتى لو ما في إذن جهات اتصال)
+7. تقييمو سلبي بـ **قاعدة السبام** ← **حظر** إذا مفعّل
+8. مو بجهات الاتصال (إذا مفعّل) ← **سماح** لو متصل ملحّ أو ناقص إذن جهات الاتصال، وإلا **حظر**
+9. غير هيك ← **سماح** + إشعار معلومات المتصل إذا مفعّل
 
 
 ## Contribute · ساهم معنا

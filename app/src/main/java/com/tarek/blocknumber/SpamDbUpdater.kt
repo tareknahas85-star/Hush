@@ -10,11 +10,8 @@ import java.util.concurrent.Executors
  * Downloads the spam-number database as a CSV file over HTTPS.
  *
  * Remote layout (hosted on any static host, e.g. GitHub raw):
- *   version.txt  — a single line with the DB version (e.g. "2026-07-04")
+ *   version.txt  — a single line with the DB version (e.g. "2026-11-06")
  *   spamdb.csv   — lines: number,category,negative,positive,neutral,name
- *
- * The version file is checked first; the CSV is only downloaded when the
- * remote version differs from the local one (cheap incremental behavior).
  */
 object SpamDbUpdater {
 
@@ -25,7 +22,7 @@ object SpamDbUpdater {
 
     sealed class Result {
         data class Updated(val version: String, val count: Long) : Result()
-        object UpToDate : Result()
+        data object UpToDate : Result()
         data class Failed(val message: String) : Result()
     }
 
@@ -41,16 +38,16 @@ object SpamDbUpdater {
         }
     }
 
-    /** True when an automatic check is due (once a day). */
-    fun autoCheckDue(prefs: Prefs): Boolean {
-        if (!prefs.autoUpdateDb) return false
-        val last = prefs.lastDbCheck
-        return System.currentTimeMillis() - last > 24L * 60 * 60 * 1000
+    /** Blocking sync entry point for WorkManager. */
+    fun updateSync(context: Context, force: Boolean): Result = try {
+        update(context.applicationContext, force)
+    } catch (e: Exception) {
+        Result.Failed(e.message ?: e.javaClass.simpleName)
     }
 
     private fun update(context: Context, force: Boolean): Result {
         val prefs = Prefs(context)
-        val store = SpamDbStore(context)
+        val store = SpamDbStore.getInstance(context)
         val base = prefs.spamDbUrl.trimEnd('/')
 
         val remoteVersion = fetch("$base/version.txt").trim()
@@ -68,7 +65,7 @@ object SpamDbUpdater {
         return Result.Updated(remoteVersion, store.count())
     }
 
-    private fun parseCsv(csv: String): List<SpamEntry> {
+    internal fun parseCsv(csv: String): List<SpamEntry> {
         val list = mutableListOf<SpamEntry>()
         csv.lineSequence().forEach { line ->
             val l = line.trim()
@@ -98,7 +95,7 @@ object SpamDbUpdater {
             conn.readTimeout = 30000
             conn.instanceFollowRedirects = true
             if (conn.responseCode != 200) {
-                throw IllegalStateException("HTTP ${conn.responseCode} for $url")
+                throw IllegalStateException("HTTP ${conn.responseCode}")
             }
             conn.inputStream.bufferedReader().use(BufferedReader::readText)
         } finally {

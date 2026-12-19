@@ -1,128 +1,135 @@
 package com.tarek.blocknumber
 
+import android.Manifest
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.provider.ContactsContract
 import android.telecom.Call
 import android.telecom.CallScreeningService
+import androidx.core.content.ContextCompat
+import java.util.Calendar
 
 /**
- * Screens incoming calls before the phone rings.
- *
- * Decision chain:
- *  1. Blocking disabled or SIM excluded      -> allow
- *  2. Hidden number                          -> block if blockHidden
- *  3. Number in contacts                     -> always allow (never blocked)
- *  4. Number matches local blacklist         -> block (reason: blacklist)
- *  5. Negative rating in offline spam DB     -> block if blockByRating (reason: spam)
- *  6. Not in contacts                        -> block if blockUnknown (reason: contacts)
- *  7. Otherwise                              -> allow + optional caller-info notification
+ * Screens incoming calls before the phone rings using [ScreeningEngine].
  */
 class ScreeningService : CallScreeningService() {
 
     override fun onScreenCall(callDetails: Call.Details) {
-        if (callDetails.callDirection != Call.Details.DIRECTION_INCOMING) {
-            respondTo(callDetails, allow = true)
+        val isIncoming = callDetails.callDirection == Call.Details.DIRECTION_INCOMING
+        if (!isIncoming) {
+            respondToCall(callDetails, CallResponse.Builder().build())
             return
         }
 
         val prefs = Prefs(this)
-        if (!prefs.blockingEnabled) {
-            respondTo(callDetails, allow = true)
-            return
-        }
-
-        // Per-SIM control: if this call arrives on a SIM with blocking disabled, allow it.
         val simId = callDetails.accountHandle?.id
-        if (simId != null && !prefs.simBlockEnabled(simId)) {
-            respondTo(callDetails, allow = true)
-            return
-        }
-
+        val simEnabled = simId == null || prefs.simBlockEnabled(simId)
         val number = callDetails.handle?.schemeSpecificPart?.trim().orEmpty()
+        val nowMs = System.currentTimeMillis()
+        val cal = Calendar.getInstance().apply { timeInMillis = nowMs }
+        val nowMinutes = cal.get(Calendar.HOUR_OF_DAY) * 60 + cal.get(Calendar.MINUTE)
 
-        // 2. Hidden number
-        if (number.isEmpty()) {
-            if (prefs.blockHidden) {
-                block(callDetails, getString(R.string.hidden_number),
-                    BlockedCallStore.REASON_HIDDEN, prefs)
-            } else {
-                respondTo(callDetails, allow = true)
-            }
-            return
-        }
+        val hasContactsPermission = ContextCompat.checkSelfPermission(
+            this, Manifest.permission.READ_CONTACTS
+        ) == PackageManager.PERMISSION_GRANTED
 
-        // 3. Contacts are never blocked
-        if (isInContacts(number)) {
-            respondTo(callDetails, allow = true)
-            return
-        }
+        val whitelistMatch = if (number.isNotBlank()) {
+            try { WhitelistStore.getInstance(this).findMatch(number) } catch (_: Exception) { null }
+        } else null
 
-        // 4. Local blacklist (wildcards supported)
-        if (BlacklistStore(this).findMatch(number) != null) {
-            block(callDetails, number, BlockedCallStore.REASON_BLACKLIST, prefs)
-            return
-        }
+        val inContacts = if (number.isNotBlank() && whitelistMatch == null && hasContactsPermission) {
+            isInContacts(number)
+        } else false
 
-        // 5. Offline spam database
-        val spam = try {
-            SpamDbStore(this).lookup(number)
-        } catch (e: Exception) {
-            null
-        }
-        if (prefs.blockByRating && spam != null && spam.isNegative) {
-            block(callDetails, number, BlockedCallStore.REASON_SPAM, prefs)
-            return
-        }
+        val blacklistMatch = if (number.isNotBlank() && whitelistMatch == null && !inContacts) {
+            try { BlacklistStore.getInstance(this).findMatch(number) } catch (_: Exception) { null }
+        } else null
 
-        // 6. Unknown number
-        if (prefs.blockUnknown) {
-            block(callDetails, number, BlockedCallStore.REASON_NOT_IN_CONTACTS, prefs)
-            return
-        }
+        val spam = if (number.isNotBlank() && whitelistMatch == null && !inContacts && blacklistMatch == null) {
+            try { SpamDbStore.getInstance(this).lookup(number) } catch (_: Exception) { null }
+        } else null
 
-        // 7. Allowed: show caller info while ringing
-        if (prefs.notifyCallerInfo) {
-            try {
-                CallerInfoNotifier.showCallerInfo(this, number, spam)
-            } catch (e: Exception) {
-                // notifications must never break call handling
-            }
-        }
-        respondTo(callDetails, allow = true)
-    }
+        val isRepeat = if (number.isNotBlank() && prefs.repeatCallerBypass) {
+            RecentCallTracker.isRepeatCall(number, nowMs, prefs.repeatCallerWindowMinutes)
+        } else false
 
-    private fun block(
-        callDetails: Call.Details,
-        numberLabel: String,
-        reason: String,
-        prefs: Prefs
-    ) {
-        BlockedCallStore(this).insert(
-            number = numberLabel,
-            timestamp = System.currentTimeMillis(),
-            reason = reason
+        val result = ScreeningEngine.evaluate(
+            config = prefs.toScreeningConfig(),
+            input = CallInput(
+                number = number,
+                isIncoming = true,
+                simEnabled = simEnabled,
+                hasContactsPermission = hasContactsPermission,
+                isInContacts = inContacts,
+                whitelistMatch = whitelistMatch,
+                blacklistMatch = blacklistMatch,
+                spamEntry = spam,
+                isRepeatCaller = isRepeat,
+                nowMinutes = nowMinutes
+            )
         )
-        if (prefs.notifyBlocked) {
-            try {
-                CallerInfoNotifier.showBlocked(this, numberLabel, reason)
-            } catch (e: Exception) {
-                // ignore
-            }
-        }
-        respondTo(callDetails, allow = false)
-    }
 
-    private fun respondTo(callDetails: Call.Details, allow: Boolean) {
-        val response = if (allow) {
-            CallResponse.Builder().build()
+        if (result.decision == DecisionType.BLOCK) {
+            val numberLabel = if (result.reason == DecisionReason.HIDDEN) {
+                getString(R.string.hidden_number)
+            } else {
+                number
+            }
+            val reasonKey = when (result.reason) {
+                DecisionReason.BLACKLIST -> BlockedCallStore.REASON_BLACKLIST
+                DecisionReason.HIDDEN -> BlockedCallStore.REASON_HIDDEN
+                DecisionReason.SPAM -> BlockedCallStore.REASON_SPAM
+                else -> BlockedCallStore.REASON_NOT_IN_CONTACTS
+            }
+
+            if (result.reason == DecisionReason.NOT_IN_CONTACTS && number.isNotBlank()) {
+                RecentCallTracker.recordAttempt(number, nowMs)
+            }
+
+            try {
+                BlockedCallStore.getInstance(this).insert(
+                    number = numberLabel,
+                    timestamp = nowMs,
+                    reason = reasonKey,
+                    detail = result.detail,
+                    action = result.action.key
+                )
+            } catch (_: Exception) {
+                // Logging must never break call screening
+            }
+
+            if (prefs.notifyBlocked) {
+                try {
+                    CallerInfoNotifier.showBlocked(
+                        this, numberLabel, reasonKey, result.detail, result.action
+                    )
+                } catch (_: Exception) {
+                    // ignore
+                }
+            }
+
+            val response = when (result.action) {
+                BlockAction.SILENCE -> CallResponse.Builder()
+                    .setSilenceCall(true)
+                    .build()
+                BlockAction.REJECT -> CallResponse.Builder()
+                    .setDisallowCall(true)
+                    .setRejectCall(true)
+                    .setSkipNotification(true)
+                    .setSkipCallLog(result.skipCallLog)
+                    .build()
+            }
+            respondToCall(callDetails, response)
         } else {
-            CallResponse.Builder()
-                .setDisallowCall(true)
-                .setRejectCall(true)
-                .setSkipNotification(true)
-                .build()
+            if (result.showCallerInfo && number.isNotBlank()) {
+                try {
+                    CallerInfoNotifier.showCallerInfo(this, number, spam, result.reason)
+                } catch (_: Exception) {
+                    // ignore
+                }
+            }
+            respondToCall(callDetails, CallResponse.Builder().build())
         }
-        respondToCall(callDetails, response)
     }
 
     private fun isInContacts(number: String): Boolean {
@@ -136,9 +143,8 @@ class ScreeningService : CallScreeningService() {
                 arrayOf(ContactsContract.PhoneLookup._ID),
                 null, null, null
             )?.use { it.count > 0 } ?: false
-        } catch (e: SecurityException) {
-            // No contacts permission -> fail open (don't block legitimate calls)
-            true
+        } catch (_: SecurityException) {
+            false
         }
     }
 }

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark Theme Semantic Colors (Primary TaNa Lab Identity) -->
+    <color name="bg_canvas">#0B192C</color>
+    <color name="bg_card">#11223A</color>
+    <color name="bg_card_elevated">#172D4B</color>
+    <color name="bg_nav">#0E1D33</color>
+    <color name="stroke_card">#1E355A</color>
+    <color name="stroke_hero">#244969</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#9CB2CA</color>
+    <color name="text_on_accent">#FFFFFF</color>
+    <color name="text_on_teal">#071722</color>
+
+    <color name="accent_teal">#00B4D8</color>
+    <color name="accent_teal_bg">#2400B4D8</color>
+    <color name="accent_teal_solid">#00B4D8</color>
+    <color name="accent_orange">#F15A24</color>
+    <color name="accent_orange_bg">#26F15A24</color>
+    <color name="accent_gold">#F4A261</color>
+    <color name="accent_gold_bg">#24F4A261</color>
+    <color name="hero_bg_start">#122B46</color>
+    <color name="hero_bg_end">#0D1F35</color>
+    <color name="hero_error_start">#2A1B27</color>
+    <color name="hero_error_end">#11223A</color>
+    <color name="hero_paused_start">#15253B</color>
+    <color name="hero_paused_end">#0E1C2F</color>
+    <color name="circuit_line">#1E00B4D8</color>
+    <color name="nav_indicator">#2800B4D8</color>
+    <color name="nav_item_inactive">#7F97B2</color>
+    <color name="switch_track_off">#1E355A</color>
+    <color name="divider_subtle">#1A2F4D</color>
+</resources>

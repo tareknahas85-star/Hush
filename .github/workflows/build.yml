@@ -25,13 +25,13 @@ jobs:
         with:
           gradle-version: "8.9"
 
-      - name: Build debug APK
-        run: gradle assembleDebug
+      - name: Run unit tests and build debug APK
+        run: gradle testDebugUnitTest assembleDebug
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: BlockNumber-debug
+          name: Hush-debug
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
 
@@ -51,16 +51,18 @@ jobs:
           SHORT_SHA=$(git rev-parse --short HEAD)
           BUILT=$(date -u '+%Y-%m-%d %H:%M UTC')
           SIZE=$(du -h block-number.apk | cut -f1)
+          VER_NAME=$(grep -oE 'versionName = "[^"]+"' app/build.gradle.kts | head -n1 | cut -d'"' -f2)
+          VER_CODE=$(grep -oE 'versionCode = [0-9]+' app/build.gradle.kts | head -n1 | grep -oE '[0-9]+')
 
           {
-            printf 'Debug build, %s — commit `%s`, built %s\n\n' "$SIZE" "$SHORT_SHA" "$BUILT"
+            printf 'Hush v%s (build %s) — %s — commit `%s`, built %s\n\n' "$VER_NAME" "$VER_CODE" "$SIZE" "$SHORT_SHA" "$BUILT"
             printf 'Replaced automatically on every push to the default branch.\n'
           } > release-notes.md
 
           if gh release view latest >/dev/null 2>&1; then
-            gh release edit latest --title "Hush (latest build)" --notes-file release-notes.md
+            gh release edit latest --title "Hush v$VER_NAME (latest build)" --notes-file release-notes.md
           else
-            gh release create latest --title "Hush (latest build)" --notes-file release-notes.md
+            gh release create latest --title "Hush v$VER_NAME (latest build)" --notes-file release-notes.md
           fi
 
           gh release upload latest block-number.apk --clobber

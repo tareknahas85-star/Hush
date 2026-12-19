@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Monochrome themed icon variant for Android 13+: Mute Pulse -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M36,46 L44,46 L57,35.5 C58.3,34.5 60,35.4 60,37.1 L60,70.9 C60,72.6 58.3,73.5 57,72.5 L44,62 L36,62 C33.8,62 32,60.2 32,58 L32,50 C32,47.8 33.8,46 36,46 Z"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="4.6" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M71.5,54 m-6.5,0 a6.5,6.5 0,1 0,13 0 a6.5,6.5 0,1 0,-13 0" />
+</vector>

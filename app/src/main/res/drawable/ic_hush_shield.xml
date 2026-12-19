@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Standalone Hush mark: Mute Pulse (Teal speaker + Orange mute dot) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M10.5,17.5 L16.8,17.5 L27.2,9.2 C28.3,8.4 29.8,9.1 29.8,10.5 L29.8,37.5 C29.8,38.9 28.3,39.6 27.2,38.8 L16.8,30.5 L10.5,30.5 C8.6,30.5 7.2,29.1 7.2,27.2 L7.2,20.8 C7.2,18.9 8.6,17.5 10.5,17.5 Z"
+        android:strokeColor="#00B4D8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="3.5" />
+    <path
+        android:fillColor="#F15A24"
+        android:pathData="M38.2,24 m-4.8,0 a4.8,4.8 0,1 0,9.6 0 a4.8,4.8 0,1 0,-9.6 0" />
+</vector>
