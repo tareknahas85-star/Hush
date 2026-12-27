@@ -22,7 +22,13 @@
 
 [بالعربي](#arabic) &nbsp;·&nbsp; [English](#english) &nbsp;·&nbsp; [للمطورين · Development](#development) &nbsp;·&nbsp; [📋 لستة السبام · Spam list](https://github.com/tareknahas85-star/block-number-data)
 
-![Hush poster](docs/Hush-poster.png)
+| الحماية<br>Protection | سجل المكالمات المحظورة<br>Blocked calls | القائمة السوداء<br>Blacklist | جرّب رقم<br>Test a number |
+|:---:|:---:|:---:|:---:|
+| ![Hush: Protection](docs/screenshots/home.png) | ![Hush: Blocked calls](docs/screenshots/log.png) | ![Hush: Blacklist](docs/screenshots/lists.png) | ![Hush: Test a number](docs/screenshots/test.png) |
+
+<sub>لقطات حقيقية من التطبيق، والأرقام وهمية.</sub>
+
+<sub>Real screenshots of the app, with made-up numbers.</sub>
 
 </div>
 
