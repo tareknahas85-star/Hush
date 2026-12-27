@@ -15,6 +15,7 @@
 # Hush
 
 **حاجب مكالمات لأندرويد: اللي بتعرفو بيرن، والغريب بيرجع.**
+
 *Call blocker for Android: the people you know ring, strangers bounce.*
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-D84A32.svg)](LICENSE)
