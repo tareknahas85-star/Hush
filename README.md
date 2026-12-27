@@ -10,95 +10,35 @@
 </p>
 <!-- TANA-LAB-BRAND-V2-END -->
 
+<div align="center">
+
 # Hush
 
-**Call blocker for Android: the people you know ring, strangers bounce.**
 **حاجب مكالمات لأندرويد: اللي بتعرفو بيرن، والغريب بيرجع.**
+*Call blocker for Android: the people you know ring, strangers bounce.*
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-D84A32.svg)](LICENSE)
+
+[بالعربي](#arabic) &nbsp;·&nbsp; [English](#english) &nbsp;·&nbsp; [للمطورين · Development](#development) &nbsp;·&nbsp; [📋 لستة السبام · Spam list](https://github.com/tareknahas85-star/block-number-data)
 
 ![Hush poster](docs/Hush-poster.png)
 
-**[⬇️ Download APK · حمّل التطبيق](https://github.com/tareknahas85-star/Hush/releases/download/latest/block-number.apk)** &nbsp;·&nbsp; [📋 Spam list · لستة السبام](https://github.com/tareknahas85-star/block-number-data) &nbsp;·&nbsp; [English](#in-english) &nbsp;·&nbsp; [بالعربي](#بالعربي)
+</div>
 
-### Downloads · التحميل
+---
+
+## ⚡ التحميل · Download
 
 | Item · الملف | Link · الرابط |
 |---|---|
 | 📘 Interactive guide, works offline · الدليل التفاعلي، بيشتغل بلا نت | [Hush-Guide.html](https://github.com/tareknahas85-star/Hush/releases/download/v1.0.0/Hush-Guide.html) |
 | 📱 APK (debug build) · ملف التطبيق (نسخة تجريبية) | [block-number.apk](https://github.com/tareknahas85-star/Hush/releases/download/latest/block-number.apk) |
 
-### Videos · الفيديوهات
-
-- 🎬 Full walkthrough · الشرح الكامل: [youtube.com/playlist?list=PLSWzjjKqjh0U](https://www.youtube.com/playlist?list=PLSWzjjKqjh0U)
-- 🪜 Step by step · خطوة بخطوة (4 episodes · 4 حلقات): [youtube.com/playlist?list=PLdR28SFPkvhk](https://www.youtube.com/playlist?list=PLdR28SFPkvhk)
-### Why "Hush"?
-
-From the 1920s to the 1950s, the **Hush-A-Phone** was a small cup you clipped onto your phone's mouthpiece so people around you couldn't hear your call. The phone company said nobody could attach anything to *its* phones. In **1956** a US appeals court sided with Hush-A-Phone: you may add something to your own phone as long as it helps you and harms no one else. It was an early step toward letting people connect their own devices to the phone network.
-
-Hush keeps the same idea: your phone, your rules.
-
-### ليش اسمو Hush؟
-
-من العشرينات لحد الخمسينات، كان في قطعة اسمها **Hush-A-Phone**: كاسة صغيرة بتركّبها عسمّاعة التلفون مشان اللي حواليك ما يسمعو حكيك. شركة التلفونات قالت ممنوع حدا يركّب شي على تلفوناتها. بـ**1956** محكمة استئناف أمريكية حكمت لصالح Hush-A-Phone: من حقك تضيف شي لتلفونك طالما بيفيدك وما بيضرّ حدا. وهاد كان من أول الخطوات اللي خلّت الناس توصّل أجهزتها عشبكة التلفون.
-
-وHush ماشي عنفس الفكرة: تلفونك، وقواعدك.
-
----
-<a id="english"></a>
-
-## In English
-
-An open-source Android call blocker using the official `CallScreeningService` API — no root, no dialer replacement, no ads, privacy-first. Redesigned in **v3.0** with the **TaNa Lab Brand Kit** (Dark & Light themes + bundled **Cairo** font) in English and Levantine Arabic (RTL).
-
-### What's new in v3.0
-
-- **Protection Modes**: switch in one tap between **Hush** (contacts & whitelist only), **Smart** (blocks spam, hidden & blacklist; shows caller info for others), and **Blacklist Only**
-- **Whitelist ("Always Allow")**: keep important unsaved numbers or wildcard prefixes ringing through
-- **Repeat Caller Bypass**: if the same unknown caller rings twice within 3 minutes, the second call goes through
-- **Quiet Hours Schedule**: automatically enforce Hush Mode during chosen hours (supports midnight-crossing ranges like `23:00–07:00`)
-- **Reject or Silence**: reject blocked calls immediately or silently mute ringing, plus optional hide-from-call-log
-- **Call Simulator ("Test Call")**: test any number before it calls and see the exact decision & matched rule
-- **Smart Number Matching**: handles Arabic-Indic digits, invisible BiDi marks, `00` ↔ `+`, and indexed 9-digit suffix fallback so local (`09...`) matches international (`+9639...`)
-- **Background Sync (`WorkManager`)**: keeps the offline spam database updated daily automatically, with custom database URL support
-- **Activity Log & Quick Actions**: stats (Today / 7 Days / Total), search, reason filters, and action sheet (Whitelist, Blacklist, Copy, Truecaller, WhatsApp, Call Back, Delete)
-- **JSON Backup & Restore**: export and import your blacklist, whitelist, and settings
-- **Direct GitHub Updates**: check, download, and install newer APK releases directly from inside Settings
-- **First-Launch Language Picker**: choose Arabic (Levantine RTL) or English on first open, changeable anytime in Settings
-- **Dual-SIM Control & Onboarding**: per-SIM switches and a quick 3-step first-run setup checklist
-
-### What you need
-
-- Android 10 (API 29) or newer
-- Permissions: Contacts, Phone state, Notifications (Android 13+), Internet + the **Call Screening role**
-
-### How to build & test
-
-**With GitHub Actions (easier):** push your changes to `main` — CI runs unit tests and publishes the APK on the [releases page](https://github.com/tareknahas85-star/Hush/releases/tag/latest).
-
-**On your computer:**
-
-```bash
-gradle testDebugUnitTest assembleDebug
-```
-
-The APK is output at `app/build/outputs/apk/debug/app-debug.apk`. Requires JDK 17 and Android SDK (`compileSdk 35`).
-
-### How it decides
-
-When an incoming call arrives, `ScreeningEngine` checks it step by step before the phone rings:
-
-1. Outgoing call, blocking paused, or SIM excluded → **Allow**
-2. Quiet Hours active → enforces strict Hush Mode rules
-3. Hidden / private number → **Block** if enabled
-4. Matches **Whitelist** → **Allow** (always wins)
-5. Saved in **Contacts** (with permission) → **Allow**
-6. Matches **Blacklist** → **Block** (works even without contacts permission)
-7. Negative rating in **Offline Spam DB** → **Block** if enabled
-8. Not in contacts (if enabled) → **Allow** on repeat caller or missing contacts permission; otherwise **Block**
-9. Otherwise → **Allow** + optional caller-info notification
-
 ---
 
-## بالعربي
+<a id="arabic"></a>
+
+## 🇸🇾 بالعربي
 
 تطبيق أندرويد مفتوح المصدر لحجب المكالمات باستخدام الواجهة الرسمية `CallScreeningService` — بلا روت، بلا تغيير تطبيق الاتصال، بلا إعلانات، وخصوصيتك أوّلاً. معاد تصميمه بالكامل بالإصدار **v3.0** بهوية **TaNa Lab Brand Kit** (وضع داكن وفاتح + خط **Cairo** مدمج) بالعربي (اللهجة الشامية RTL) والإنكليزي.
 
@@ -123,18 +63,6 @@ When an incoming call arrives, `ScreeningEngine` checks it step by step before t
 - أندرويد 10 (API 29) أو أحدث
 - الأذونات: جهات الاتصال، حالة الهاتف، الإشعارات (أندرويد 13+)، الإنترنت، وصلاحية **فحص المكالمات**
 
-### كيف بتبنيه وبتختبرو
-
-**عبر GitHub Actions (الأسهل):** ارفع تعديلاتك على `main` — الاختبارات والبناء بيشتغلوا لحالهم والملف بيننشر بـ[صفحة الإصدارات](https://github.com/tareknahas85-star/Hush/releases/tag/latest).
-
-**عجهازك:**
-
-```bash
-gradle testDebugUnitTest assembleDebug
-```
-
-ملف التطبيق بيطلع بـ `app/build/outputs/apk/debug/app-debug.apk`. بتحتاج JDK 17 و Android SDK (`compileSdk 35`).
-
 ### كيف بيقرّر
 
 لما تجي مكالمة، وقبل ما التلفون يرن، `ScreeningEngine` بيفحصها خطوة خطوة:
@@ -149,9 +77,100 @@ gradle testDebugUnitTest assembleDebug
 8. مو بجهات الاتصال (إذا مفعّل) ← **سماح** لو متصل ملحّ أو ناقص إذن جهات الاتصال، وإلا **حظر**
 9. غير هيك ← **سماح** + إشعار معلومات المتصل إذا مفعّل
 
+---
+
+<a id="english"></a>
+
+## 🇬🇧 In English
+
+An open-source Android call blocker using the official `CallScreeningService` API — no root, no dialer replacement, no ads, privacy-first. Redesigned in **v3.0** with the **TaNa Lab Brand Kit** (Dark & Light themes + bundled **Cairo** font) in English and Levantine Arabic (RTL).
+
+### What's new in v3.0
+
+- **Protection Modes**: switch in one tap between **Hush** (contacts & whitelist only), **Smart** (blocks spam, hidden & blacklist; shows caller info for others), and **Blacklist Only**
+- **Whitelist ("Always Allow")**: keep important unsaved numbers or wildcard prefixes ringing through
+- **Repeat Caller Bypass**: if the same unknown caller rings twice within 3 minutes, the second call goes through
+- **Quiet Hours Schedule**: automatically enforce Hush Mode during chosen hours (supports midnight-crossing ranges like `23:00–07:00`)
+- **Reject or Silence**: reject blocked calls immediately or silently mute ringing, plus optional hide-from-call-log
+- **Call Simulator ("Test Call")**: test any number before it calls and see the exact decision & matched rule
+- **Smart Number Matching**: handles Arabic-Indic digits, invisible BiDi marks, `00` ↔ `+`, and indexed 9-digit suffix fallback so local (`09...`) matches international (`+9639...`)
+- **Background Sync (`WorkManager`)**: keeps the offline spam database updated daily automatically, with custom database URL support
+- **Activity Log & Quick Actions**: stats (Today / 7 Days / Total), search, reason filters, and action sheet (Whitelist, Blacklist, Copy, Truecaller, WhatsApp, Call Back, Delete)
+- **JSON Backup & Restore**: export and import your blacklist, whitelist, and settings
+- **Direct GitHub Updates**: check, download, and install newer APK releases directly from inside Settings
+- **First-Launch Language Picker**: choose Arabic (Levantine RTL) or English on first open, changeable anytime in Settings
+- **Dual-SIM Control & Onboarding**: per-SIM switches and a quick 3-step first-run setup checklist
+
+### What you need
+
+- Android 10 (API 29) or newer
+- Permissions: Contacts, Phone state, Notifications (Android 13+), Internet + the **Call Screening role**
+
+### How it decides
+
+When an incoming call arrives, `ScreeningEngine` checks it step by step before the phone rings:
+
+1. Outgoing call, blocking paused, or SIM excluded → **Allow**
+2. Quiet Hours active → enforces strict Hush Mode rules
+3. Hidden / private number → **Block** if enabled
+4. Matches **Whitelist** → **Allow** (always wins)
+5. Saved in **Contacts** (with permission) → **Allow**
+6. Matches **Blacklist** → **Block** (works even without contacts permission)
+7. Negative rating in **Offline Spam DB** → **Block** if enabled
+8. Not in contacts (if enabled) → **Allow** on repeat caller or missing contacts permission; otherwise **Block**
+9. Otherwise → **Allow** + optional caller-info notification
+
+---
+
+## 🎬 الفيديوهات · Videos
+
+- 🎬 Full walkthrough · الشرح الكامل: [youtube.com/playlist?list=PLSWzjjKqjh0U](https://www.youtube.com/playlist?list=PLSWzjjKqjh0U)
+- 🪜 Step by step · خطوة بخطوة (4 episodes · 4 حلقات): [youtube.com/playlist?list=PLdR28SFPkvhk](https://www.youtube.com/playlist?list=PLdR28SFPkvhk)
+
+---
+
+<a id="development"></a>
+
+## Development · للمطورين
+
+**عبر GitHub Actions (الأسهل):** ارفع تعديلاتك على `main` — الاختبارات والبناء بيشتغلوا لحالهم والملف بيننشر بـ[صفحة الإصدارات](https://github.com/tareknahas85-star/Hush/releases/tag/latest).
+
+**عجهازك:**
+
+```bash
+gradle testDebugUnitTest assembleDebug
+```
+
+ملف التطبيق بيطلع بـ `app/build/outputs/apk/debug/app-debug.apk`. بتحتاج JDK 17 و Android SDK (`compileSdk 35`).
+
+*In English:*
+
+**With GitHub Actions (easier):** push your changes to `main` — CI runs unit tests and publishes the APK on the [releases page](https://github.com/tareknahas85-star/Hush/releases/tag/latest).
+
+**On your computer:**
+
+```bash
+gradle testDebugUnitTest assembleDebug
+```
+
+The APK is output at `app/build/outputs/apk/debug/app-debug.apk`. Requires JDK 17 and Android SDK (`compileSdk 35`).
 
 ## Contribute · ساهم معنا
 
 Want to help? Read [CONTRIBUTING.md](CONTRIBUTING.md). Issues labelled [`good first issue`](../../labels/good%20first%20issue) are an easy start, and questions or ideas are welcome in [Discussions](../../discussions).
 
 بدك تساعد؟ اقرا [CONTRIBUTING.md](CONTRIBUTING.md). المهام اللي عليها [`good first issue`](../../labels/good%20first%20issue) بداية سهلة، وأي سؤال أو فكرة احكيها بـ [Discussions](../../discussions).
+
+## ليش اسمو Hush؟ · Why "Hush"?
+
+من العشرينات لحد الخمسينات، كان في قطعة اسمها **Hush-A-Phone**: كاسة صغيرة بتركّبها عسمّاعة التلفون مشان اللي حواليك ما يسمعو حكيك. شركة التلفونات قالت ممنوع حدا يركّب شي على تلفوناتها. بـ**1956** محكمة استئناف أمريكية حكمت لصالح Hush-A-Phone: من حقك تضيف شي لتلفونك طالما بيفيدك وما بيضرّ حدا. وهاد كان من أول الخطوات اللي خلّت الناس توصّل أجهزتها عشبكة التلفون.
+
+وHush ماشي عنفس الفكرة: تلفونك، وقواعدك.
+
+From the 1920s to the 1950s, the **Hush-A-Phone** was a small cup you clipped onto your phone's mouthpiece so people around you couldn't hear your call. The phone company said nobody could attach anything to *its* phones. In **1956** a US appeals court sided with Hush-A-Phone: you may add something to your own phone as long as it helps you and harms no one else. It was an early step toward letting people connect their own devices to the phone network.
+
+Hush keeps the same idea: your phone, your rules.
+
+## License · الرخصة
+
+MIT © 2026 Tarek Nahas — see [LICENSE](LICENSE).
