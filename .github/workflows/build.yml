@@ -25,8 +25,34 @@ jobs:
         with:
           gradle-version: "8.9"
 
+      # Without a fixed key every CI run signed with a brand-new debug key, and
+      # Android refused to install a new build over the previous one.
+      # Forks have no secret: they still build, signed with a throwaway key.
+      - name: Use the project's fixed signing key
+        env:
+          DEBUG_KEYSTORE_B64: ${{ secrets.DEBUG_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$DEBUG_KEYSTORE_B64" ]; then
+            printf '%s' "$DEBUG_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/hush.keystore"
+            echo "HUSH_KEYSTORE=$RUNNER_TEMP/hush.keystore" >> "$GITHUB_ENV"
+          fi
+
       - name: Run unit tests and build debug APK
         run: gradle testDebugUnitTest assembleDebug
+
+      # Never publish an APK that can't update the one already on the phones.
+      - name: Check the APK is signed with the project key
+        if: github.repository == 'tareknahas85-star/Hush' && github.event_name == 'push'
+        run: |
+          set -euo pipefail
+          APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          CERTS=$("$APKSIGNER" verify --print-certs app/build/outputs/apk/debug/app-debug.apk)
+          DIGEST=$(printf '%s\n' "$CERTS" | grep -m1 'SHA-256 digest' | awk '{print $NF}')
+          echo "signing key: $DIGEST"
+          if [ "$DIGEST" != "5a25ec6ecf580ac268e6cbd6b25ce9f47a9553c402aff2bff63f55a48fea0610" ]; then
+            echo "::error::APK signed with the wrong key ($DIGEST)"
+            exit 1
+          fi
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
@@ -54,7 +80,35 @@ jobs:
           VER_NAME=$(grep -oE 'versionName = "[^"]+"' app/build.gradle.kts | head -n1 | cut -d'"' -f2)
           VER_CODE=$(grep -oE 'versionCode = [0-9]+' app/build.gradle.kts | head -n1 | grep -oE '[0-9]+')
 
+          # The app shows these notes as plain text in its update dialog, so the
+          # reinstall warning comes first and uses no Markdown.
           {
+            cat <<'NOTES'
+          ⚠️ عندك Hush 3.0.0 أو أقدم؟ هالنسخة ما بتتثبّت فوقها. لازم تحذف القديمة مرة وحدة بس:
+
+          1. من الإعدادات، النسخ الاحتياطي، اكبس "تصدير JSON" واحفظ الملف. الحذف بيمسح قوائمك وإعداداتك.
+
+          2. نزّل block-number.apk من المتصفح، من هالصفحة: https://github.com/tareknahas85-star/Hush/releases/tag/latest
+
+          3. احذف Hush القديم، وثبّت الجديد، وفعّل صلاحية فحص المكالمات.
+
+          4. من الإعدادات اكبس "استيراد JSON" واختار الملف.
+
+          من 3.0.1 وطالع، التحديثات بتتثبّت عادي بلا حذف.
+
+          ⚠️ On Hush 3.0.0 or older? This build cannot install over it. You need to uninstall the old app, once only:
+
+          1. In Settings, Backup & Restore, tap "Export JSON" and save the file. Uninstalling erases your lists and settings.
+
+          2. Download block-number.apk in your browser from this page: https://github.com/tareknahas85-star/Hush/releases/tag/latest
+
+          3. Uninstall the old Hush, install the new one, and grant the Call Screening role.
+
+          4. In Settings, tap "Import JSON" and pick the file.
+
+          From 3.0.1 on, updates install normally, with no uninstall.
+
+          NOTES
             printf 'Hush v%s (build %s) — %s — commit `%s`, built %s\n\n' "$VER_NAME" "$VER_CODE" "$SIZE" "$SHORT_SHA" "$BUILT"
             printf 'Replaced automatically on every push to the default branch.\n'
           } > release-notes.md

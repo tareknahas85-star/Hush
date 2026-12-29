@@ -11,12 +11,28 @@ android {
         applicationId = "com.tarek.blocknumber"
         minSdk = 29
         targetSdk = 35
-        versionCode = 4
-        versionName = "3.0.0"
+        versionCode = 5
+        versionName = "3.0.1"
     }
 
     buildFeatures {
         viewBinding = true
+    }
+
+    // One fixed signing key for every build. CI points HUSH_KEYSTORE at the key
+    // from the DEBUG_KEYSTORE_B64 secret; without it each CI run signed with a
+    // fresh random key and Android refused to install the update over the old
+    // app. Local builds fall back to the machine's default debug key.
+    signingConfigs {
+        getByName("debug") {
+            val ks = System.getenv("HUSH_KEYSTORE")
+            if (!ks.isNullOrBlank() && file(ks).exists()) {
+                storeFile = file(ks)
+                storePassword = "android"
+                keyAlias = "androiddebugkey"
+                keyPassword = "android"
+            }
+        }
     }
 
     buildTypes {

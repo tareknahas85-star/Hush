@@ -41,6 +41,11 @@
 | 📘 Interactive guide, works offline · الدليل التفاعلي، بيشتغل بلا نت | [Hush-Guide.html](https://github.com/tareknahas85-star/Hush/releases/download/v1.0.0/Hush-Guide.html) |
 | 📱 APK (debug build) · ملف التطبيق (نسخة تجريبية) | [block-number.apk](https://github.com/tareknahas85-star/Hush/releases/download/latest/block-number.apk) |
 
+> [!IMPORTANT]
+> **عندك Hush 3.0.0 أو أقدم؟** النسخة الجديدة ما بتتثبّت فوقها، ولازم تحذف القديمة مرة وحدة بس. قبل الحذف: الإعدادات ← النسخ الاحتياطي ← **تصدير JSON**، وبعد التثبيت **استيراد JSON**. من 3.0.1 وطالع، التحديثات بتتثبّت عادي.
+>
+> **On Hush 3.0.0 or older?** The new version cannot install over it, so you need to uninstall the old one, once only. Before that: Settings → Backup & Restore → **Export JSON**, then **Import JSON** after installing. From 3.0.1 on, updates install normally.
+
 ---
 
 <a id="arabic"></a>
